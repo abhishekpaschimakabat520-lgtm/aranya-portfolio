@@ -1,4 +1,6 @@
-export default function App() {
+import { useState } from 'react';
+
+export default function PersonalWebsite() {
   const skills = [
     {
       name: "React",
@@ -107,6 +109,26 @@ export default function App() {
     ["Frontend + UI", "Design-driven learning path"],
     ["Open to Work", "Internships, freelance, collaborations"],
   ];
+
+  const [formData, setFormData] = useState({
+    email: '',
+    subject: '',
+    message: '',
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(formData.subject || 'Portfolio Inquiry');
+    const body = encodeURIComponent(
+      `Hello Aranya Abhishek,%0D%0A%0D%0AFrom: ${formData.email || 'Not provided'}%0D%0A%0D%0A${formData.message || ''}`
+    );
+    window.location.href = `mailto:aranyaabhishek07@gmail.com?subject=${subject}&body=${body}`;
+  };
 
   const socialLinks = [
     {
@@ -521,14 +543,38 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="space-y-4">
-                <div className="neo rounded-2xl border border-white/10 px-5 py-4 text-slate-400">Your Email</div>
-                <div className="neo rounded-2xl border border-white/10 px-5 py-4 text-slate-400">Subject</div>
-                <div className="neo min-h-[120px] rounded-2xl border border-white/10 px-5 py-4 text-slate-400">Tell me about your project or opportunity</div>
-                <button className="w-full rounded-2xl bg-[linear-gradient(90deg,#7dd3fc,#60a5fa,#a78bfa,#f9a8d4)] py-4 font-semibold text-slate-950 shadow-[0_18px_45px_rgba(96,165,250,0.30)] transition duration-300 hover:-translate-y-1 hover:scale-[1.01]">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Your Email"
+                  required
+                  className="neo w-full rounded-2xl border border-white/10 px-5 py-4 text-white placeholder:text-slate-400 outline-none transition focus:border-cyan-300/30"
+                />
+                <input
+                  type="text"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  placeholder="Subject"
+                  required
+                  className="neo w-full rounded-2xl border border-white/10 px-5 py-4 text-white placeholder:text-slate-400 outline-none transition focus:border-cyan-300/30"
+                />
+                <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Tell me about your project or opportunity"
+                  required
+                  rows={5}
+                  className="neo min-h-[120px] w-full rounded-2xl border border-white/10 px-5 py-4 text-white placeholder:text-slate-400 outline-none transition focus:border-cyan-300/30"
+                />
+                <button type="submit" className="w-full rounded-2xl bg-[linear-gradient(90deg,#7dd3fc,#60a5fa,#a78bfa,#f9a8d4)] py-4 font-semibold text-slate-950 shadow-[0_18px_45px_rgba(96,165,250,0.30)] transition duration-300 hover:-translate-y-1 hover:scale-[1.01]">
                   Send Message
                 </button>
-              </div>
+              </form>
             </div>
           </div>
         </section>
